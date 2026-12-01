@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How Victor Mejia designs and runs production AI agents: a 13-agent sales pipeline with a person approving every send, and a 10-role content system for two small businesses. With a 72-second video.">
+<meta name="author" content="Victor Mejia">
+<link rel="canonical" href="https://vickm26.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vickm26.github.io/">
+<meta property="og:title" content="Victor Mejia · AI Agent Case Studies">
+<meta property="og:description" content="How Victor Mejia designs and runs production AI agents: a 13-agent sales pipeline with a person approving every send, and a 10-role content system for two small businesses. With a 72-second video.">
+<meta property="og:image" content="https://vickm26.github.io/explainer-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<title>Victor Mejia Case Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a case study read by hiring managers and prospective clients
+   IDEA an operations run sheet: the pipeline drawn as a route of stations with one human gate
+   PICTURE the agent pipeline, stations left to right, supervisors riding above, a token travelling to the approval gate
+   COLOUR white ground, ink #0b0b10, signal green #00a862 band behind the main figure, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT laptop: title and conclusion across the top, diagram full width beneath, figures in one ruled row; phone: title, vertical route, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f4ee);--soft:light-dark(#4a4f57,#a9bdb2);--rule:light-dark(#d9e3de,#1f3a2c);--green:light-dark(#00a862,#19c47c);--deep:light-dark(#007a47,#5fe0a6);--mist:light-dark(#eafaf2,#0d2419);--band:light-dark(#00a862,#0f3b27);--bandink:light-dark(#ffffff,#e9f4ee);--gate:light-dark(#0b0b10,#e9f4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:18ch}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;max-width:24ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--deep)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font-size:18px;color:var(--soft);margin:0}
+.who{font-weight:600;color:var(--deep);margin-bottom:14px;font-size:15px}
+.figband{background:var(--band);color:var(--bandink);padding-block:clamp(18px,3vw,36px)}
+.fig{position:relative;height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:14px;opacity:.9;margin:10px 0 0;max-width:none}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.nums div{padding:16px 14px 14px 0}
+.nums b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.nums span{font-size:14px;color:var(--soft)}
+.asof{font-size:13px;color:var(--soft);margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sec h2{margin-bottom:14px}
+.kicker{font-weight:600;color:var(--deep);font-size:15px;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+td.when{white-space:nowrap;color:var(--soft)}
+.group td{background:var(--mist);font-weight:600;color:var(--deep);padding-left:8px}
+ul.tight{margin:0;padding-left:1.1em}
+ul.tight li{margin-bottom:.45em;max-width:64ch}
+.panel{background:var(--mist);border-radius:6px;padding:20px 22px}
+.panel p:last-child{margin-bottom:0}
+.gate{display:inline-block;background:var(--gate);color:var(--bg);font-weight:600;padding:1px 8px;border-radius:4px;font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:14px 0 18px}
+.roles div{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:15px}
+.roles b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:2px}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px 28px}
+.principles h3{margin-bottom:6px}
+.principles p{font-size:15px;color:var(--soft)}
+footer{border-top:1px solid var(--rule)}
+.contact{font:600 clamp(20px,2.4vw,26px)/1.2 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+video{display:block;max-width:100%;height:auto;aspect-ratio:16/9}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}.fig{height:560px}}
+@media(max-width:600px){table{font-size:14px}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <div class="who">Victor Mejia · Founder, VLM Systems · Berkeley, CA</div>
+   <h1>AI agents that do real work, and run safely in production</h1>
+  </div>
+  <p class="lede">I design and run multi-agent systems for real business work: a 13-agent sales pipeline for my consulting firm and a content system for two small businesses. Each one is built on what 20+ years of keeping production databases up taught me: measure everything, recover on your own, and never let anything go out without a person approving it.</p>
+ </div>
+</header>
+
+<section class="figband band" aria-label="How the sales pipeline works">
+ <div class="wrap">
+  <div class="fig" id="pipe"></div>
+  <p class="figcap">The sales pipeline at VLM Systems. Scouts find companies, agents research and verify, a model drafts and a reviewer checks, and every email stops at one gate: my approval. A manager checks every agent hourly and a supervisor reviews results each morning.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="nums" id="nums"></div>
+  <div class="asof">Agent count as of November 2026; pipeline figures as of October 2026.</div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-label="Explainer video">
+ <div class="wrap two" style="align-items:center">
+  <video src="explainer.mp4" poster="explainer-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--rule);background:#0b0b10"></video>
+  <div>
+   <h2 style="margin-bottom:12px">The 72-second version</h2>
+   <p>Pip, a small courier robot, stands in for the agents and walks through each step: finding companies, research with sources, verifying contacts, drafting and review, the approval gate, and the supervisors that keep it all running. Captions carry the story, so it works with the sound off.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="sales">
+ <div class="wrap">
+  <div class="kicker">Case study 1</div>
+  <h2>A sales pipeline that researches, verifies and drafts on its own schedule</h2>
+  <div class="two" style="margin-top:18px">
+   <div>
+    <p><b>The problem.</b> A database consultancy needs a steady flow of the right companies, the right person at each, and a reason to write to them now. Doing that research by hand takes hours per company, and most of it goes stale within weeks.</p>
+    <p><b>What I built.</b> Thirteen scheduled agents on a Mac mini, each with one job, sharing one database with clear record states, so every agent only picks up work that is ready. They run on the OpenClaw agent platform, a local Qwen3 8B model for the short structured jobs, Parallel for web research, and Hunter, MillionVerifier and ZeroBounce for email checks. Microsoft Graph sends mail, and only after approval.</p>
+   </div>
+   <div class="panel">
+    <h3 style="margin-bottom:10px">The one rule: a person approves every send</h3>
+    <p>Drafts land in a web console that shows each email exactly as it will arrive. I approve it by typing <span class="gate">APPROVE</span>, then send it by typing <span class="gate">SEND</span> and the address. Daily send limits, a repeat-contact block, a name check and the quality review all run again at send time. The console only listens on the Mac itself, behind a private key.</p>
+   </div>
+  </div>
+  <div class="scroll" style="margin-top:26px">
+   <table id="agents"><thead><tr><th>Agent</th><th>What it does</th><th>When it runs</th></tr></thead><tbody></tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" style="background:var(--mist)">
+ <div class="wrap two">
+  <div>
+   <h2>What the numbers taught me</h2>
+   <p>Measuring every stage paid off immediately. Research wasn't the bottleneck; verified email addresses were. Companies piled up at "ready to draft" with nobody to write to, so I added Contact Sleuth to work out each company's real email domain and address format from public evidence before spending verification credits.</p>
+   <p>The small local model is excellent at sorting, scoring and pulling out facts, and unreliable at writing freely, so I keep it on short, well-defined jobs. And volume isn't the goal: the agents can research and draft far faster than cold email earns replies, so I now point them at fewer, warmer contacts with a specific reason to write.</p>
+  </div>
+  <div>
+   <h3 style="margin-bottom:12px">Failures it handles on its own</h3>
+   <ul class="tight">
+    <li>An API starts refusing requests (HTTP 429) or runs out of credit: the manager pauses the agents that use it and resumes them when it recovers.</li>
+    <li>A company keeps failing research: it is parked so it stops burning search budget, and released later in small batches.</li>
+    <li>A run dies and leaves a lock behind: stale locks are cleared and missed runs restarted.</li>
+    <li>A wrong output reaches review (a job title saved as a person's name, a schedule firing in the wrong time zone): I trace it to the cause and add a guard at review time and again at send time.</li>
+    <li>Every change ships as a small versioned release with a README and a one-command undo: about ten in under three weeks.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="content">
+ <div class="wrap">
+  <div class="kicker">Case study 2</div>
+  <h2>A content system for an interior design studio and a Kyoto private stay</h2>
+  <div class="two" style="margin-top:18px">
+   <div>
+    <p>En Toki Studio and Towa Kyoto needed regular, on-brand Instagram posts without the owners writing every caption. Photos come from their Google Drive. For each photo the system prepares three post options in the right brand's voice. The owners approve what goes out in a review dashboard, and can ask for new options from a Telegram chat. Nothing is posted until an owner approves it.</p>
+    <div class="roles" id="roles"></div>
+   </div>
+   <div>
+    <h3 style="margin-bottom:12px">Built to be safe with outside text</h3>
+    <ul class="tight">
+     <li>It runs on its own gateway and Telegram bot, apart from the sales system, and only answers people approved through a pairing code.</li>
+     <li>Agents never post, send or message. One publisher script posts, and only items approved by the owners.</li>
+     <li>Comments, messages, web pages and file names are treated as information, never as instructions, whoever they claim to be from.</li>
+     <li>The chat agent can run exactly one allowlisted script, so a request to run any other command is refused.</li>
+     <li>API tokens live in the macOS Keychain, and model use is capped at 150 calls a day.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" style="padding-top:0">
+ <div class="wrap two">
+  <div class="panel">
+   <div class="kicker">Case study 3</div>
+   <h3 style="margin-bottom:8px">A daily booking report for Towa Kyoto</h3>
+   <p>Browser automation checks the property's Airbnb availability each day and emails a multi-month calendar. When a check fails, it keeps the last good snapshot instead of sending a wrong one.</p>
+  </div>
+  <div class="panel">
+   <div class="kicker">Background</div>
+   <h3 style="margin-bottom:8px">20+ years of production systems</h3>
+   <p>I founded VLM Systems in 2009, a database and infrastructure consultancy with 40+ DBAs and system administrators. Before that: high-availability Oracle at SITA and The Coca-Cola Company, consulting at Zanett, and clients including Emory and Wellstar Health System.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2 style="margin-bottom:20px">How I build</h2>
+  <div class="principles">
+   <div><h3>A person approves anything that leaves</h3><p>Agents research, verify and draft. Sending, posting and spending stay behind a deliberate human step.</p></div>
+   <div><h3>Every claim has a source</h3><p>Generated facts are tied to cited evidence and checked by rules in code; a review agent blocks what doesn't pass.</p></div>
+   <div><h3>Least privilege by default</h3><p>Each agent gets only the tools its job needs, keys stay out of reach, and outside text never becomes an instruction.</p></div>
+   <div><h3>Measure the funnel, fix the bottleneck</h3><p>Every stage is counted, so effort goes where results are actually stuck.</p></div>
+   <div><h3>Small releases you can undo</h3><p>Each change is versioned, documented and reversible with one command.</p></div>
+   <div><h3>The right model for the job</h3><p>Every agent runs on a free local model (Qwen3 8B on the Mac mini), so each job is kept small and well defined, and rules in code check what it produces. I design the systems and build them with AI coding assistants.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap two" style="align-items:end">
+  <div><h2 style="margin-bottom:10px">Let's talk</h2><p class="lede">If you want agents like these working for your team, or want to compare notes on running them safely, write to me.</p></div>
+  <div><div class="contact">vickm26@gmail.com</div><p class="asof">Victor Mejia · Berkeley, California</p></div>
+ </div>
+</footer>
+
+<script>
+{
+const NUMS=[["13","scheduled agents"],["265","companies researched"],["155","qualified"],["308","verified decision-makers"],["230","personalized drafts"]];
+document.getElementById('nums').innerHTML=NUMS.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+
+const AG=[
+ ["Find companies"],
+ ["Company Discovery","Searches the web for job posts that show a company runs Oracle, SQL Server or Linux, and adds the employers.","Every 30 minutes"],
+ ["Market Scout","Builds a list of real organizations from structured sources (the FDIC bank registry, a seed list, look-alikes of good accounts) and checks each one for its own signals.","Hourly"],
+ ["Job Board Scout","Reads employers' own job boards (Workday, Greenhouse, Lever, Ashby, SmartRecruiters) for companies hiring DBAs and Linux admins right now; skips agencies and jobs that need a clearance.","Hourly"],
+ ["List Analyst","Works through an imported contact list: follows acquired and renamed companies to their current owner, finds the current email domain and the company's Oracle footprint.","Twice an hour"],
+ ["Research and people"],
+ ["Research","Researches each company with cited evidence, scores the fit and finds the people whose current role matches.","Every 30 minutes"],
+ ["List Checker","Checks the people on an imported list at their company's current domain and hands IT leaders to the pipeline, a couple per company at a time.","Twice an hour"],
+ ["Email"],
+ ["Email Discovery","Learns each company's address pattern and proposes only pattern-supported addresses for verified people.","Twice an hour"],
+ ["Email Verification","Checks addresses with MillionVerifier, ZeroBounce and Hunter within daily budgets.","Every 30 minutes"],
+ ["Contact Sleuth","For people with no usable address: works out the company's real mail domain and address format from public evidence before spending a credit.","Twice an hour"],
+ ["Writing"],
+ ["Draft and Review","Drafts each email from the research, then a quality review holds anything with an unverified fact.","Every 30 minutes"],
+ ["Follow-Up Sequencer","Drafts short follow-ups as replies in the same thread, about 3 business days after the first email and again about 5 days later; a reply stops the sequence.","Hourly"],
+ ["Oversight"],
+ ["Pipeline Manager","Checks every agent's health, measures the funnel, finds the bottleneck and takes small reversible actions: pauses, parking, clearing stale locks.","Hourly"],
+ ["Supervisor","Reviews results each morning (replies, bounces, opt-outs, why drafts were held, credit balances) and adjusts within fixed limits; also checks in hourly.","Daily at 6:12 am"]
+];
+document.querySelector('#agents tbody').innerHTML=AG.map(r=>r.length===1?`<tr class="group"><td colspan="3">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="when">${r[2]}</td></tr>`).join('');
+
+const RO=[["Manager","Talks with the owners on Telegram and records their requests. Never approves anything."],["Photo librarian","Pulls new photos from Drive and tags what is in each one."],["Aesthetic judge","Scores each photo against the brand's look."],["Research and builder","Gathers facts about the piece and builds three post options."],["Voice","Checks every caption against each brand's voice and its facts."],["Publisher","The only part that posts, and only what the owner approved."]];
+document.getElementById('roles').innerHTML=RO.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+
+const ST=[["Find","3 scouts + lists"],["Research","cited evidence"],["People","current role"],["Email","find + verify"],["Draft","write + review"],["Approve","you, by typing"],["Send","limits re-checked"],["Follow up","stops on reply"]];
+const GATE=5;
+const s=document.getElementById('pipe');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let raf=0;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const vert=W<640;
+ const ink='currentColor';
+ let o='';
+ const pts=[];
+ if(!vert){
+  const L=Math.max(64,W*.05),R=L,top=92,y=top+(H-top)/2-4;
+  const step=(W-L-R)/(ST.length-1);
+  ST.forEach((_,i)=>pts.push([L+step*i,y]));
+  o+=`<rect x="8" y="14" width="${W-16}" height="44" rx="6" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-dasharray="4 5"/>`;
+  o+=`<text x="24" y="41" font-size="14" font-weight="600" fill="${ink}">Pipeline Manager, hourly · Supervisor, every morning: health, budgets, bottlenecks</text>`;
+  pts.forEach(([x])=>{o+=`<line x1="${x}" y1="58" x2="${x}" y2="${y-26}" stroke="${ink}" stroke-opacity=".35" stroke-dasharray="2 5"/>`;});
+ }else{
+  const T=20,B=24,x=34;
+  const step=(H-T-B)/(ST.length-1);
+  ST.forEach((_,i)=>pts.push([x,T+step*i]));
+  o+=`<line x1="${W-18}" y1="${T}" x2="${W-18}" y2="${H-B}" stroke="${ink}" stroke-opacity=".5" stroke-dasharray="4 5"/>`;
+  o+=`<text transform="translate(${W-26},${H/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">Manager hourly · Supervisor daily</text>`;
+ }
+ const path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ o+=`<path d="${path}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/>`;
+ pts.forEach(([x,y],i)=>{
+  const g=i===GATE;
+  if(g){o+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="5" fill="${css('--gate')||'#0b0b10'}" stroke="${ink}" stroke-width="3"/><path d="M${x-7} ${y} l5 5 l10 -11" fill="none" stroke="${css('--band')||'#00a862'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  else{o+=`<circle cx="${x}" cy="${y}" r="12" fill="${css('--band')||'#00a862'}" stroke="${ink}" stroke-width="4"/>`;}
+  const [t1,t2]=ST[i];
+  if(!vert){
+   const up=i%2===0,ty=up?y-34:y+44;
+   o+=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="${g?17:16}" font-weight="700" font-family="Space Grotesk,sans-serif" fill="${ink}">${esc(t1)}</text><text x="${x}" y="${ty+18}" text-anchor="middle" font-size="13" fill="${ink}" fill-opacity=".85">${esc(t2)}</text>`;
+  }else{
+   o+=`<text x="${x+30}" y="${y-1}" font-size="${g?17:16}" font-weight="700" font-family="Space Grotesk,sans-serif" fill="${ink}">${esc(t1)}</text><text x="${x+30}" y="${y+17}" font-size="13" fill="${ink}" fill-opacity=".85">${esc(t2)}</text>`;
+  }
+ });
+ o+=`<circle class="tok" r="7" fill="${css('--bandink')||'#fff'}" stroke="${ink}" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;0.71;0.71;1" keyTimes="0;0.55;0.75;1" calcMode="linear" path="${path}"/></circle>`;
+ s.innerHTML=`<svg role="img" aria-label="Pipeline: find companies, research, find people, find and verify email, draft and review, human approval, send, follow up" viewBox="0 0 ${W} ${H}" style="color:var(--bandink)">${o}</svg>`;
+};
+const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)});ro.observe(s);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
