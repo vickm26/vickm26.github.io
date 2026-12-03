@@ -85,7 +85,7 @@ video{display:block;max-width:100%;height:auto;aspect-ratio:16/9}
    <div class="who">Victor Mejia · Founder, VLM Systems · Berkeley, CA</div>
    <h1>AI agents that do real work, and run safely in production</h1>
   </div>
-  <p class="lede">I design and run multi-agent systems for real business work: a 13-agent sales pipeline for my consulting firm and a content system for two small businesses. Each one is built on what 20+ years of keeping production databases up taught me: measure everything, recover on your own, and never let anything go out without a person approving it.</p>
+  <p class="lede">I design and run multi-agent systems for real business work: a 13-agent sales pipeline for my consulting firm and a content system for two small businesses. Each one is built on what 20+ years of keeping production databases up taught me: measure everything, recover on your own, and never let anything go out without a person approving it. I also publish dba-checkup-mcp, an open-source tool that gives AI assistants safe, read-only database health checks.</p>
  </div>
 </header>
 
@@ -110,6 +110,25 @@ video{display:block;max-width:100%;height:auto;aspect-ratio:16/9}
    <h2 style="margin-bottom:12px">The 72-second version</h2>
    <p>Pip, a small courier robot, stands in for the agents and walks through each step: finding companies, research with sources, verifying contacts, drafting and review, the approval gate, and the supervisors that keep it all running. Captions carry the story, so it works with the sound off.</p>
   </div>
+ </div>
+</section>
+
+<section class="band sec" id="dba-checkup-mcp" style="background:var(--mist)">
+ <div class="wrap">
+  <div class="kicker">Open source</div>
+  <h2>dba-checkup-mcp: a database check-up an AI can&rsquo;t break</h2>
+  <div class="two" style="margin-top:18px;align-items:center">
+   <video src="dba-checkup-mcp-demo.mp4" poster="dba-checkup-mcp-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:8px;border:1px solid var(--rule);background:#0b0b10"></video>
+   <div>
+    <p><b>The problem.</b> Letting an AI assistant write SQL against a production database is a gamble: it can change data, lock tables or start a ten-minute scan.</p>
+    <p><b>What I built.</b> An MCP server that gives Claude and other AI assistants the read-only health checks a DBA would run, on PostgreSQL and Oracle: blocking locks, long-running work, top statements, index problems, statistics and maintenance, space, archiving and backups. Every finding comes back ranked, in plain words.</p>
+   </div>
+  </div>
+  <div class="two" style="margin-top:22px">
+   <div class="panel" style="background:#fff"><h3 style="margin-bottom:8px">Safe by design</h3><p>A login that can&rsquo;t write, a read-only transaction on every query, and only fixed SELECT statements. Customer data in query text is masked, passwords never pass through the AI, and every call is logged. The tests try to break each layer.</p></div>
+   <div class="panel" style="background:#fff"><h3 style="margin-bottom:8px">Oracle without the Diagnostics Pack</h3><p>The Oracle checks read only views every license includes, never AWR or ASH. It is a live check-up rather than history. GitHub tests it on every push against PostgreSQL 16 and 17 and Oracle AI Database 26ai Free.</p></div>
+  </div>
+  <p style="margin-top:18px"><a href="https://github.com/vickm26/dba-checkup-mcp">github.com/vickm26/dba-checkup-mcp</a> &middot; TypeScript &middot; MIT license</p>
  </div>
 </section>
 
